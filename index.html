@@ -4,7 +4,77 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Percent Days In Office</title>
-    <script src="script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body></body>
+  <body>
+    <main class="container">
+      <div class="container-calendar-title">
+        <h1 class="calendar-title">Office Attendance Tracker</h1>
+      </div>
+      <div class="container-attendance">
+        <div class="container-attendance-stats">
+          <div class="attendance-stat">
+            <div class="stat-label">Office Days</div>
+            <div class="stat-value" id="num-office-days">0</div>
+          </div>
+
+          <div class="attendance-stat">
+            <div class="stat-label">Remote Days</div>
+            <div class="stat-value" id="num-remote-days">0</div>
+          </div>
+
+          <div class="attendance-stat">
+            <div class="stat-label">Holidays</div>
+            <div class="stat-value" id="num-holiday-days">0</div>
+          </div>
+
+          <div class="attendance-stat">
+            <div class="stat-label">PTO Days</div>
+            <div class="stat-value" id="num-pto-days">0</div>
+          </div>
+
+          <div class="attendance-stat">
+            <div class="stat-label">Office Attendance</div>
+            <div class="stat-value" id="percent-attendance">0%</div>
+          </div>
+        </div>
+        <div class="container-horizontal-bar">
+          <div class="horizontal-bar"></div>
+        </div>
+        <div class="container-month-year">
+          <h2 class="month-year">December 2026</h2>
+        </div>
+        <div class="container-days-of-week">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
+        <div class="container-calendar-days"></div>
+        <div class="container-key">
+          <div class="in-office-days-key">In Office</div>
+          <div class="remote-days-key">Remote</div>
+          <div class="holidays-days-key">Holidays</div>
+          <div class="pto-days-key">PTO</div>
+          <div class="unrecorded-days-key">Unrecorded</div>
+        </div>
+        <div class="container-footer">
+          <div class="footer">
+            Try clicking a weekday to cycle between office, remote, and
+            unrecorded. The percentage updates automatically.
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
 </html>
