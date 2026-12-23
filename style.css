@@ -63,7 +63,7 @@ body {
   margin: 24px;
 }
 
-.btn-day {
+.btn-day, .btn-neutral {
   height: 75px;
   border-radius: 8px;
   cursor: pointer;
@@ -71,4 +71,48 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.button-red {
+  height: 75px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid blue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: red;
+}
+
+.button-green {
+  height: 75px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid blue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: green;
+}
+
+.button-orange {
+  height: 75px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid blue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: orange;
+}
+
+.button-pink {
+  height: 75px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid blue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: pink;
 }
