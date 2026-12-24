@@ -11,11 +11,12 @@ body {
 }
 
 .container {
-  border: 1px solid orangered;
+  border: 2px solid lightgray;
   margin: 0 auto;
-  width: 800px;
+  width: 900px;
   margin-top: 50px;
   border-radius: 10px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
 }
 
 .calendar-title {
@@ -26,7 +27,7 @@ body {
 
 .container-attendance-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
   padding: 20px;
 }
 
@@ -63,7 +64,8 @@ body {
   margin: 24px;
 }
 
-.btn-day, .btn-neutral {
+.btn-day,
+.btn-neutral {
   height: 75px;
   border-radius: 8px;
   cursor: pointer;
@@ -115,4 +117,43 @@ body {
   align-items: center;
   justify-content: center;
   background-color: pink;
+}
+
+.button-yellow {
+  height: 75px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid blue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: yellow;
+}
+
+.in-office-days-key .fa-circle {
+  color: red;
+}
+
+.remote-days-key .fa-circle {
+  color: green;
+}
+
+.holidays-days-key .fa-circle {
+  color: orange;
+}
+
+.pto-days-key .fa-circle {
+  color: pink;
+}
+
+.company-approved-remote-days-key .fa-circle {
+  color: yellow;
+}
+
+.unrecorded-days-key .fa-circle {
+  color: #f0f0f0;
+}
+
+.attendance-warning-red {
+  color: red;
 }

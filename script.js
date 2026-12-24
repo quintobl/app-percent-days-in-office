@@ -7,6 +7,9 @@ const inOfficeDays = document.getElementById("num-office-days");
 const remoteDays = document.getElementById("num-remote-days");
 const holidays = document.getElementById("num-holiday-days");
 const ptoDays = document.getElementById("num-pto-days");
+const exemptRemoteDays = document.getElementById(
+  "num-company-approved-remote-days",
+);
 const daysInAttendance = document.getElementById("percent-attendance");
 
 const daysOfWeek = [
@@ -23,6 +26,11 @@ const buttonsArray = [];
 
 // Get date object
 const dateObj = Temporal.Now.zonedDateTimeISO("America/New_York");
+// const dateObj = Temporal.Now.zonedDateTimeISO("America/New_York").with({
+//   year: 2026,
+//   month: 12,
+//   day: 1,
+// });
 const firstTwoDays = dateObj.with({ day: 1, day: 2, day: 3 });
 
 // Set the day to the 1st of the month
@@ -134,8 +142,10 @@ function createButton(classes) {
   return button;
 }
 
+console.log(firstDayNameOfFirstOfMonth);
+
 function addDaysToDOM() {
-  let firstDayIndex = 0;
+  let firstDayIndex = firstDayNameOfFirstOfMonth - 1;
   for (let i = 0; i < 42; i++) {
     const button = createButton("btn-day btn-neutral");
 
@@ -220,9 +230,9 @@ function addDaysToDOM() {
     buttonsArray.push(button);
   }
 
-  for (let j = firstDayIndex; j <= daysInMonth; j++) {
-    buttonsArray[j + 1].textContent = `${j}`;
-  }
+  for (let j = 1; j <= daysInMonth; j++) {
+  buttonsArray[firstDayIndex + j - 1].textContent = `${j}`;
+}
 
   buttonsArray.forEach((button) => {
     button.style.visibility = button.textContent === "" ? "hidden" : "visible";
@@ -233,6 +243,7 @@ let inOfficeDaysIncrement;
 let remoteDaysIncrement;
 let holidaysIncrement;
 let ptoDaysIncrement;
+let remoteExempt;
 
 function handleDayClick(event) {
   const button = event.currentTarget;
@@ -265,18 +276,26 @@ function handleDayClick(event) {
     holidays.innerText = holidaysIncrement.toString();
   } else if (button.classList.contains("button-pink")) {
     button.classList.remove("button-pink");
-    button.classList.add("btn-neutral");
+    button.classList.add("button-yellow");
+    remoteDaysIncrement = parseInt(exemptRemoteDays.innerText) + 1;
+    exemptRemoteDays.innerText = remoteDaysIncrement.toString();
     ptoDaysIncrement = parseInt(ptoDays.innerText) - 1;
     ptoDays.innerText = ptoDaysIncrement.toString();
+  } else if (button.classList.contains("button-yellow")) {
+    button.classList.remove("button-yellow");
+    button.classList.add("btn-neutral");
+    remoteDaysIncrement = parseInt(exemptRemoteDays.innerText) - 1;
+    exemptRemoteDays.innerText = remoteDaysIncrement.toString();
   }
 
   calculateOfficePercentage(
-  parseInt(inOfficeDays.innerText),
-  parseInt(remoteDays.innerText),
-  parseInt(holidays.innerText),
-  parseInt(ptoDays.innerText),
-  totalNumberOfWeekdaysInMonth,
-);
+    parseInt(inOfficeDays.innerText),
+    parseInt(remoteDays.innerText),
+    parseInt(holidays.innerText),
+    parseInt(ptoDays.innerText),
+    parseInt(exemptRemoteDays.innerText),
+    totalNumberOfWeekdaysInMonth,
+  );
 }
 
 function calculateOfficePercentage(
@@ -284,13 +303,20 @@ function calculateOfficePercentage(
   remoteDays,
   holidays,
   ptoDays,
+  exemptRemoteDays,
   weekdaysInMonth,
 ) {
   const percentInOffice = Math.floor(
-    (inOfficeDays / (weekdaysInMonth - (ptoDays + holidays))) * 100
+    (inOfficeDays / (weekdaysInMonth - ptoDays - holidays - exemptRemoteDays)) *
+      100,
   );
   let percentAsString = percentInOffice.toString();
-  daysInAttendance.textContent = `${percentAsString}%`
+  daysInAttendance.textContent = `${percentAsString}%`;
+  if (percentInOffice < 60) {
+    daysInAttendance.classList.add("attendance-warning-red");
+  } else {
+    daysInAttendance.classList.remove("attendance-warning-red");
+  }
 }
 
 function registerEventListeners() {
