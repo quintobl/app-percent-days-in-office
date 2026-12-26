@@ -1,0 +1,20 @@
+# IDE configuration
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Dependencies (if you introduce npm later)
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Netlify local configuration
+.netlify/
+
+# Log files
+*.log
