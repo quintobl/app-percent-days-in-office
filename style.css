@@ -179,3 +179,24 @@ body {
     margin: 5px 10px;
   }
 }
+
+@media (max-width: 360px) {
+  .container-attendance-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .container {
+    width: 360px;
+  }
+
+  .container-key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px;
+    margin: 5px 10px;
+  }
+}
