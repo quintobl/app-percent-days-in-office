@@ -169,7 +169,8 @@ body {
   }
 
   .container {
-    width: 768px;
+    width: 100%;
+    max-width: 900px;
   }
 
   .container-key {
@@ -180,23 +181,24 @@ body {
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   .container-attendance-stats {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 5px;
+    gap: 25px;
   }
 
   .container {
-    width: 360px;
+    width: 100%;
+    max-width: 480px;
   }
 
   .container-key {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 5px;
+    gap: 25px;
     margin: 5px 10px;
   }
 }
