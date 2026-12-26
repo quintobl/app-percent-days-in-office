@@ -17,13 +17,14 @@ body {
   margin-top: 50px;
   border-radius: 10px;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
-  background-color: #fdf5e6
+  background-color: #fdf5e6;
 }
 
 .calendar-title {
   font-size: 24px;
   font-weight: 400;
   padding: 20px;
+  text-align: center;
 }
 
 .container-attendance-stats {
@@ -157,4 +158,24 @@ body {
 
 .attendance-warning-red {
   color: red;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .container-attendance-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .container {
+    width: 768px;
+  }
+
+  .container-key {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin: 5px 10px;
+  }
 }
